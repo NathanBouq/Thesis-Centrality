@@ -22,7 +22,9 @@ def main():
         if os.path.exists(path):
             print(f"{path} exists, skipped")
             continue
-        urllib.request.urlretrieve(f"{BASE}{name}.txt.gz", path)
+        # Download to a temporary name so an interrupted download is not skipped next time.
+        urllib.request.urlretrieve(f"{BASE}{name}.txt.gz", path + ".part")
+        os.replace(path + ".part", path)
         print(f"downloaded {path}")
 
 
